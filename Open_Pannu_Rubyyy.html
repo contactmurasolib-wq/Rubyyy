@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Rubasri 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --pink: #7eb8ff;
+      --yellow: #e2d9ff;
+      --dark: #04091a;
+      --purple: #1a3560;
+      --orange: #a0c4ff;
+      --mint: #c8e6ff;
+      --silver: #b0c4de;
+      --accent: #4d8fff;
+    }
+    body {
+      background: var(--dark);
+      font-family: 'Nunito', sans-serif;
+      color: white;
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='28' font-size='26'>🌙</text></svg>") 16 16, auto;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(20,50,120,0.45) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 85%, rgba(10,25,80,0.5) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Ccircle cx='50' cy='80' r='1' fill='white' opacity='0.4'/%3E%3Ccircle cx='150' cy='30' r='1.5' fill='white' opacity='0.6'/%3E%3Ccircle cx='280' cy='120' r='1' fill='white' opacity='0.3'/%3E%3Ccircle cx='350' cy='60' r='1' fill='white' opacity='0.5'/%3E%3Ccircle cx='90' cy='200' r='1' fill='white' opacity='0.4'/%3E%3Ccircle cx='220' cy='260' r='1.5' fill='white' opacity='0.3'/%3E%3Ccircle cx='370' cy='300' r='1' fill='white' opacity='0.6'/%3E%3Ccircle cx='130' cy='350' r='1' fill='white' opacity='0.4'/%3E%3Ccircle cx='300' cy='380' r='1' fill='white' opacity='0.3'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+
+    .confetti-container {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .confetti { position: absolute; opacity: 0; animation: fall linear infinite; }
+    @keyframes fall {
+      0%   { transform: translateY(-30px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0.2; }
+    }
+
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 40px 20px;
+    }
+    .crown { font-size: 90px; animation: bounce 1.2s infinite alternate; display: block; }
+    @keyframes bounce {
+      from { transform: translateY(0) rotate(-6deg) scale(1); }
+      to   { transform: translateY(-22px) rotate(6deg) scale(1.05); }
+    }
+    .title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(44px, 11vw, 120px);
+      letter-spacing: 4px; line-height: 1;
+      background: linear-gradient(135deg, #7eb8ff, #c8daff, #a0c4ff);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      filter: drop-shadow(4px 4px 0 rgba(100,160,255,0.4));
+      animation: titlePop 0.7s cubic-bezier(0.36,0.07,0.19,0.97) both;
+    }
+    @keyframes titlePop {
+      0%  { transform: scale(0) rotate(-10deg); opacity: 0; }
+      80% { transform: scale(1.1) rotate(2deg); }
+      100%{ transform: scale(1) rotate(0); opacity: 1; }
+    }
+    .name {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(64px, 16vw, 170px);
+      letter-spacing: 6px; color: #c8daff;
+      text-shadow: 5px 5px 0 #4d8fff, 10px 10px 0 #1a3560;
+      animation: nameSlide 0.8s 0.3s cubic-bezier(0.36,0.07,0.19,0.97) both;
+    }
+    @keyframes nameSlide {
+      from { transform: translateX(-120px); opacity: 0; }
+      to   { transform: translateX(0); opacity: 1; }
+    }
+    .subtitle {
+      font-size: clamp(14px, 2.5vw, 20px);
+      font-weight: 700; color: #8ab4d4;
+      margin-top: 14px; letter-spacing: 2px; text-transform: uppercase;
+      animation: fadeUp 1s 0.8s both;
+    }
+    .hero-tags {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center; margin-top: 24px;
+      animation: fadeUp 1s 1s both;
+    }
+    .tag {
+      background: rgba(77,143,255,0.12);
+      border: 1.5px solid rgba(126,184,255,0.4); border-radius: 999px;
+      padding: 8px 18px; font-size: 13px; font-weight: 700;
+      color: #8ab4d4; letter-spacing: 1px;
+    }
+
+    .section { position: relative; z-index: 1; padding: 20px 20px 50px; }
+    .section-label {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(32px, 6vw, 48px);
+      color: #c8daff; letter-spacing: 3px;
+      text-align: center; margin-bottom: 24px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px; max-width: 980px; margin: 0 auto;
+    }
+    .card {
+      background: linear-gradient(135deg, #081428, #0a1f3a);
+      border: 2px solid rgba(126,184,255,0.4); border-radius: 22px;
+      padding: 28px 24px; position: relative; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fadeUp 0.6s both;
+    }
+    .card:hover {
+      transform: translateY(-10px) rotate(-1.5deg);
+      box-shadow: 0 20px 50px rgba(77,143,255,0.25);
+    }
+    .card::before {
+      content: ''; position: absolute; top: -60%; left: -60%;
+      width: 220%; height: 220%;
+      background: radial-gradient(circle, rgba(77,143,255,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .card-emoji { font-size: 50px; display: block; margin-bottom: 12px; }
+    .card-title { font-family: 'Bangers', cursive; font-size: 26px; color: #c8daff; letter-spacing: 2px; margin-bottom: 8px; }
+    .card-text { font-size: 15px; color: #8aadcc; line-height: 1.65; }
+    .card-text strong { color: #7eb8ff; }
+
+    .meter-box {
+      background: linear-gradient(135deg, #081428, #0a1f3a);
+      border: 2px solid rgba(200,210,255,0.35); border-radius: 26px;
+      padding: 38px 32px; max-width: 720px; margin: 0 auto;
+    }
+    .meter-title { font-family: 'Bangers', cursive; font-size: 38px; color: #c8daff; margin-bottom: 28px; letter-spacing: 2px; text-align: center; }
+    .meter-item { margin-bottom: 20px; }
+    .meter-label { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; color: #8ab4cc; margin-bottom: 7px; }
+    .meter-bar-bg { background: rgba(255,255,255,0.08); border-radius: 999px; height: 20px; overflow: hidden; }
+    .meter-bar { height: 100%; border-radius: 999px; animation: growBar 1.8s ease both; }
+    @keyframes growBar { from { width: 0 !important; } }
+
+    .food-section {
+      position: relative; z-index: 1;
+      max-width: 720px; margin: 0 auto 50px; padding: 0 20px;
+    }
+    .food-box {
+      background: linear-gradient(135deg, #081428, #0a1f3a);
+      border: 2px solid rgba(160,196,255,0.35); border-radius: 26px;
+      padding: 36px 30px; text-align: center;
+    }
+    .food-title { font-family: 'Bangers', cursive; font-size: 36px; color: var(--orange); margin-bottom: 16px; letter-spacing: 2px; }
+    .food-emojis { font-size: 48px; letter-spacing: 8px; margin-bottom: 16px; animation: wobble 2s infinite; }
+    @keyframes wobble {
+      0%,100% { transform: rotate(-3deg); }
+      50%      { transform: rotate(3deg); }
+    }
+    .food-text { font-size: 16px; color: #ddb0c8; line-height: 1.8; text-align: left; }
+    .food-text strong { color: var(--orange); }
+
+    .wish-section { position: relative; z-index: 1; max-width: 720px; margin: 0 auto 50px; padding: 0 20px; text-align: center; }
+    .wish-box {
+      background: linear-gradient(135deg, #0d2a5e, #1a3a7a);
+      border: 2px solid rgba(126,184,255,0.3);
+      border-radius: 28px; padding: 48px 36px; position: relative; overflow: hidden;
+    }
+    .wish-box::after {
+      content: '🌙⭐🌟💫✨🌠';
+      position: absolute; bottom: -8px; left: 0;
+      font-size: 38px; letter-spacing: 10px; opacity: 0.15;
+    }
+    .wish-text { font-family: 'Bangers', cursive; font-size: clamp(28px, 6vw, 50px); letter-spacing: 2px; line-height: 1.25; text-shadow: 3px 3px 0 rgba(0,0,0,0.25); }
+    .wish-sub { margin-top: 16px; font-size: 16px; color: rgba(180,210,255,0.85); font-weight: 700; }
+
+    .btn-container { position: relative; z-index: 1; text-align: center; padding-bottom: 80px; }
+    .party-btn {
+      background: linear-gradient(135deg, #4d8fff, #a0c4ff);
+      color: #04091a; border: none;
+      font-family: 'Bangers', cursive; font-size: 28px;
+      letter-spacing: 3px; padding: 18px 52px; border-radius: 999px;
+      cursor: pointer; box-shadow: 0 8px 30px rgba(77,143,255,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .party-btn:hover { transform: scale(1.1) rotate(-2deg); box-shadow: 0 14px 40px rgba(77,143,255,0.6); }
+    .party-btn:active { transform: scale(0.95); }
+
+    .popup-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.75); z-index: 100;
+      align-items: center; justify-content: center;
+    }
+    .popup-overlay.show { display: flex; }
+    .popup {
+      background: linear-gradient(135deg, #081428, #0a1f3a);
+      border: 3px solid var(--yellow); border-radius: 28px;
+      padding: 48px 36px; max-width: 460px; width: 90%;
+      text-align: center; animation: titlePop 0.4s both;
+    }
+    .popup h2 { font-family: 'Bangers', cursive; font-size: 50px; color: #c8daff; margin-bottom: 16px; }
+    .popup p { color: #8ab4cc; font-size: 16px; line-height: 1.75; }
+    .popup-close {
+      margin-top: 24px; background: #4d8fff; color: white;
+      border: none; font-family: 'Bangers', cursive; font-size: 22px;
+      padding: 12px 36px; border-radius: 999px; cursor: pointer; letter-spacing: 2px;
+    }
+
+    /* POEM */
+    .poem-section {
+      position: relative; z-index: 1;
+      max-width: 720px; margin: 0 auto 50px; padding: 0 20px;
+    }
+    .poem-box {
+      background: linear-gradient(135deg, #060e20, #091830);
+      border: 2px solid rgba(176,196,222,0.4);
+      border-radius: 28px; padding: 44px 36px; text-align: center;
+      box-shadow: 0 0 60px rgba(255,45,120,0.15);
+      position: relative; overflow: hidden;
+    }
+    .poem-box::before {
+      content: '🌸';
+      position: absolute; font-size: 120px; opacity: 0.04;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+    .poem-title {
+      font-family: 'Bangers', cursive;
+      font-size: 34px; color: #c8daff;
+      letter-spacing: 3px; margin-bottom: 10px;
+    }
+    .poem-stars { font-size: 24px; margin-bottom: 24px; letter-spacing: 8px; animation: fadeUp 1s both; }
+    .poem-body {
+      font-size: 18px; color: #b8d0ee;
+      line-height: 2; font-weight: 700;
+      font-style: italic;
+      border-bottom: 1px solid rgba(126,184,255,0.2);
+      padding-bottom: 28px; margin-bottom: 28px;
+    }
+    .poem-body p { animation: fadeUp 0.5s both; }
+    .poem-end { color: #7eb8ff !important; font-size: 15px; margin-top: 8px; }
+    .poem-transliteration {
+      font-size: 15px; color: #8ab4cc;
+      line-height: 1.9; font-weight: 600;
+      font-style: italic;
+      border-top: 1px solid rgba(126,184,255,0.15);
+      border-bottom: 1px solid rgba(126,184,255,0.15);
+      padding: 20px 0; margin-bottom: 20px;
+    }
+
+      font-size: 15px; color: #c8a0b8;
+      line-height: 1.9; font-weight: 600;
+    }
+    .trans-title {
+      font-family: 'Bangers', cursive;
+      font-size: 22px; color: #8ab4d4;
+      letter-spacing: 2px; margin-bottom: 14px;
+    }
+
+    .footer { position: relative; z-index: 1; text-align: center; padding: 20px; font-size: 13px; color: rgba(255,255,255,0.25); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="confetti-container" id="confetti"></div>
+
+<section class="hero">
+  <span class="crown">👑</span>
+  <div class="title">HAPPY BIRTHDAY</div>
+  <div class="name">RUBASRI!</div>
+  <div class="subtitle">⚠️ Shy on the outside. Savage on the inside. Dangerous combo. ⚠️</div>
+  <div class="hero-tags">
+    <span class="tag">🍕 Food Obsessed</span>
+    <span class="tag">📱 Phone Addict</span>
+    <span class="tag">😴 Professionally Lazy</span>
+    <span class="tag">🛍️ Shopping Queen</span>
+    <span class="tag">📸 Selfie Expert</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">✨ RUBASRI — THE REAL ONE ✨</div>
+  <div class="cards-grid">
+
+    <div class="card" style="animation-delay:0.1s">
+      <span class="card-emoji">🍕</span>
+      <div class="card-title">FOOD IS HER RELIGION</div>
+      <div class="card-text">Ava food ah love pannura alavukku adhoda happiness ah share pannuva. <strong>"Food irukku"</strong> nu sonna ava face la varra smile romba genuine. Simple ah sonna… food kooda ava happiness oda part. 🥹</div>
+    </div>
+
+    <div class="card" style="animation-delay:0.2s">
+      <span class="card-emoji">📱</span>
+      <div class="card-title">PHONE ADDICTION (BUT CUTE)</div>
+      <div class="card-text">Ezhundha udane phone check pannuva… thoongura munadiyum phone dhaan. Aana andha phone la <strong>namba memories, chats, photos ellam irukku.</strong> Adhanala dhaan ava phone kooda ava life oda part madhiri. 💙</div>
+    </div>
+
+    <div class="card" style="animation-delay:0.3s">
+      <span class="card-emoji">😴</span>
+      <div class="card-title">LAZINESS (BUT SOFT HEART)</div>
+      <div class="card-text">"Later pannuren" nu solluva… aana adhu laziness illa. Konjam relax pannura style dhaan. <strong>Aana important time vandha ava dhaan first help panna varuva.</strong> 🤍</div>
+    </div>
+
+    <div class="card" style="animation-delay:0.4s">
+      <span class="card-emoji">📸</span>
+      <div class="card-title">SELFIE SCIENTIST</div>
+      <div class="card-text">Neraya photos eduppa… but best one dhaan select pannuva. Adhu casual nu solluva… aana <strong>andha photo la ava confidence um happiness um theriyum.</strong> 🌟</div>
+    </div>
+
+    <div class="card" style="animation-delay:0.5s">
+      <span class="card-emoji">🛍️</span>
+      <div class="card-title">SHOPPING LOVER</div>
+      <div class="card-text">"Enakku wear panna onnum illa" nu solluva… aana wardrobe full ah irukkum. Aana truth enna na… <strong>ava style ah express panna shopping avalukku romba pidikkum.</strong> 💅</div>
+    </div>
+
+    <div class="card" style="animation-delay:0.6s">
+      <span class="card-emoji">🤫</span>
+      <div class="card-title">SHY BUT SPECIAL</div>
+      <div class="card-text">Strangers kitta konjam shy… aana close friends kitta full energy, full fun. <strong>Andha real version paatha dhaan theriyum… ava evlo genuine friend nu.</strong> 🫧</div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top: 36px; font-size: 18px; font-weight: 700; color: #c8daff; font-style: italic; animation: fadeUp 0.6s 0.7s both;">
+    ✨ Simple ah sonna: Ava perfect illa… aana ava irukkara maadhiri dhaan special. ✨
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="meter-box">
+    <div class="meter-title">📊 OFFICIAL RUBASRI STATS</div>
+
+    <div class="meter-item">
+      <div class="meter-label"><span>Food Obsession 🍕</span><span>1000%</span></div>
+      <div class="meter-bar-bg"><div class="meter-bar" style="width:100%;background:linear-gradient(90deg,#1a3fa8,#4d8fff)"></div></div>
+    </div>
+    <div class="meter-item">
+      <div class="meter-label"><span>Phone Screen Time 📱</span><span>23 hrs/day</span></div>
+      <div class="meter-bar-bg"><div class="meter-bar" style="width:96%;background:linear-gradient(90deg,#0a2a6e,#4d8fff)"></div></div>
+    </div>
+    <div class="meter-item">
+      <div class="meter-label"><span>Laziness Level 😴</span><span>99%</span></div>
+      <div class="meter-bar-bg"><div class="meter-bar" style="width:99%;background:linear-gradient(90deg,#4d8fff,#a0c4ff)"></div></div>
+    </div>
+    <div class="meter-item">
+      <div class="meter-label"><span>Selfie Perfection 📸</span><span>Always flawless</span></div>
+      <div class="meter-bar-bg"><div class="meter-bar" style="width:95%;background:linear-gradient(90deg,#2a5fa8,#7eb8ff)"></div></div>
+    </div>
+    <div class="meter-item">
+      <div class="meter-label"><span>Shopping Resistance 🛍️</span><span>0%</span></div>
+      <div class="meter-bar-bg"><div class="meter-bar" style="width:1%;background:linear-gradient(90deg,#b0c4de,#c8daff)"></div></div>
+    </div>
+    <div class="meter-item">
+      <div class="meter-label"><span>Inner Savage 💅</span><span>OFF THE CHARTS</span></div>
+      <div class="meter-bar-bg"><div class="meter-bar" style="width:100%;background:linear-gradient(90deg,#4d8fff,#a0c4ff,#c8daff)"></div></div>
+    </div>
+    <div class="meter-item">
+      <div class="meter-label"><span>Overall Awesomeness ✨</span><span>INFINITE</span></div>
+      <div class="meter-bar-bg"><div class="meter-bar" style="width:100%;background:linear-gradient(90deg,#c8daff,#7eb8ff,#4d8fff)"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TAMIL POEM SECTION -->
+<section class="poem-section">
+  <div class="poem-box">
+    <div class="poem-title">💛 Unakaaga Oru Kavithai 💛</div>
+    <div class="poem-stars">✨ 🌸 ✨</div>
+    <!-- Tamil Script -->
+    <div class="poem-body">
+      <p>என் வாழ்க்கையில் வந்த அழகான நட்பு நீ...</p>
+      <p>சிரிப்பில் சூரியன் போல என் நாளை ஒளிரச் செய்வாய்.</p>
+      <p>சிறு பேச்சிலும் மகிழ்ச்சி தரும் மனசு நல்ல தோழி நீ.</p>
+      <p>கஷ்ட நேரத்தில் கூட கைவிடாமல் நிற்கும் நட்பு நீ.</p>
+      <p>உன்னை போன்ற நண்பி என் வாழ்க்கையின் அழகான வரம்.</p>
+      <br/>
+      <p class="poem-end">— உன் நட்பிற்கு நன்றி, Rubasri 🌸</p>
+    </div>
+
+
+    <div class="poem-translation">
+      <div class="trans-title">🤍 English Meaning 🤍</div>
+      <p>You are the beautiful friendship that came into my life...</p>
+      <p>Like the sun in your smile, you brighten my every day.</p>
+      <p>Even in small conversations, you bring joy — you are a true friend.</p>
+      <p>Even in hard times, you never let go — that is your friendship.</p>
+      <p>A friend like you is the most beautiful blessing of my life.</p>
+      <br/>
+      <p class="poem-end">— Thank you for your friendship, Rubasri 🌸</p>
+    </div>
+  </div>
+</section>
+
+<section class="wish-section">
+  <div class="wish-box">
+    <div class="wish-text">
+      Okay, real talk Rubasri 🥹<br/>
+      You're the most <span style="color:#c8daff">food-loving, phone-scrolling, selfie-taking, shopping-obsessed, shy-but-savage</span> person we know —<br/>
+      and we wouldn't change a single thing. 💖<br/><br/>
+      <span style="color:#c8daff">Happy Birthday Queen! May your plate always be full and your phone always charged! 🍕📱👑</span>
+    </div>
+    <div class="wish-sub">From someone who absolutely did NOT procrastinate writing this 😇</div>
+  </div>
+</section>
+
+<div class="btn-container">
+  <button class="party-btn" onclick="triggerParty()">🎉 PRESS FOR CHAOS 🎉</button>
+</div>
+
+<div class="popup-overlay" id="popup">
+  <div class="popup">
+    <h2>👑 RUBASRI 👑</h2>
+    <p>
+      You actually pressed the button instead of being lazy this time! 😂<br/><br/>
+      That's your birthday miracle right there. Now go eat some good food, take 50 selfies, scroll your phone, do some shopping — and have the most <strong>iconic birthday ever!</strong> 🍕📱💅
+    </p>
+    <button class="popup-close" onclick="closePopup()">OKAY I'M ICONIC 💅</button>
+  </div>
+</div>
+
+<div class="footer">Made with 😂 savage love & zero laziness (unlike someone we know) • Happy Birthday Rubasri!</div>
+
+<script>
+  const colors = ['#4d8fff','#c8daff','#1a3a7a','#a0c4ff','#7eb8ff','#ffffff'];
+  const shapes = ['🌙','⭐','🌟','💫','✨','🌠','❄️','💙','🫧','👑'];
+  const container = document.getElementById('confetti');
+
+  for (let i = 0; i < 70; i++) {
+    const el = document.createElement('div');
+    el.classList.add('confetti');
+    if (Math.random() > 0.45) {
+      el.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+      el.style.fontSize = (Math.random() * 18 + 10) + 'px';
+    } else {
+      el.style.width = (Math.random() * 10 + 6) + 'px';
+      el.style.height = (Math.random() * 14 + 6) + 'px';
+      el.style.background = colors[Math.floor(Math.random() * colors.length)];
+      el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    }
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (Math.random() * 6 + 4) + 's';
+    el.style.animationDelay = (Math.random() * 8) + 's';
+    container.appendChild(el);
+  }
+
+  function triggerParty() {
+    document.getElementById('popup').classList.add('show');
+    for (let i = 0; i < 40; i++) {
+      const el = document.createElement('div');
+      el.classList.add('confetti');
+      el.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+      el.style.fontSize = '26px';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = '2.5s';
+      el.style.animationDelay = '0s';
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+  }
+
+  function closePopup() {
+    document.getElementById('popup').classList.remove('show');
+  }
+</script>
+</body>
+</html>
